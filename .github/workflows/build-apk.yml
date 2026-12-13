@@ -16,8 +16,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: mkdir www && cp index.html www/index.html
+      - run: mkdir assets && cp icon-only.png icon-foreground.png icon-background.png assets/
       - run: npm install
       - run: npx cap add android
+      - run: npx capacitor-assets generate --android
       - run: sed -i 's/<activity /<activity android:screenOrientation="portrait" /' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
